@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Menu</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+#m{display:grid;gap:14px;font-size:15px;line-height:18px;--on:rgba(51,144,236,.22);--off:rgba(128,140,155,.16);--dim:var(--tg-theme-hint-color,#8e9399);--ac:#3390ec}
+body{margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000);font-family:-apple-system,system-ui,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#m{max-width:480px;margin:0 auto}
+button{-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;margin:0;padding:0;border:0;min-height:0;min-width:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:18px;white-space:nowrap;border-radius:8px}
+.top,.hd{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font-size:15px;font-weight:600}
+.lks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.lk{color:var(--tg-theme-link-color,#2481cc);padding:2px 0}
+.hd{color:var(--dim);font-size:12px;line-height:14px;margin-bottom:6px}
+.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ck{display:flex;align-items:center;gap:7px;height:38px;padding:0 8px;background:var(--off);text-align:left}
+.ck.on{background:var(--on)}
+.ck.x{justify-content:center}.ck.x.on{background:var(--ac);color:#fff}
+.bx{flex:none;width:16px;height:16px;border-radius:4px;box-sizing:border-box;border:1.5px solid var(--dim);display:flex;align-items:center;justify-content:center}
+.bx svg{display:none}.on .bx{background:var(--ac);border-color:var(--ac)}.on .bx svg{display:block}
+.lns{display:grid;gap:6px}
+.ln{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center}
+.ln>span{color:var(--dim);font-size:13px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--off);border-radius:8px;padding:2px}
+.sg button{height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:5px}
+.sg .on{background:var(--ac);color:#fff}
+.sh{border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+.st{grid-column:span 3;display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 0 0 8px;border-radius:8px;background:var(--off);font-size:13px;white-space:nowrap}
+.st div{display:flex;align-items:center}.st b{font-weight:600;width:22px;text-align:center}
+.st button{width:30px;height:38px;font-size:19px;color:var(--tg-theme-link-color,#2481cc);text-align:center}
+.ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.no,.go{height:48px;border-radius:10px;text-align:center;font-size:15px;background:var(--off)}
+.go{grid-column:span 2;background:var(--ac);color:#fff;font-weight:600}
+</style></head><body><div id="m"></div>
+<script>
+(async()=>{const W=Telegram.WebApp,m=document.getElementById("m");W.ready();
+const q=new URLSearchParams(location.search),raw=Uint8Array.from(atob((q.get("s")||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+let D;try{D=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).text())}catch(e){m.textContent="This menu can't open here. Update Telegram and try again.";return}
+let S=D.f.map(f=>f.v);
+const see=c=>!c||c.every(([i,k])=>(D.f[i].t=="many"?S[i]&k:k>>S[i]&1));
+const T='<span class="bx"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.8l4.5-5.3"/></svg></span>';
+const act=(c,a)=>`<button class="${c}" data-a="${a[1]}">${a[0]}</button>`;
+function many(f,i){const o=f.o.map((x,j)=>[x,j]).filter(([x])=>see(x[1])),n=o.length,r=f.c==3?n%3:0;
+return o.map(([x,j],p)=>{const w=f.c==2?(n%2&&p==n-1?6:3):r==2&&p>=n-2?3:r==1&&n>3&&p>=n-4?3:n<3?6/n:2;return `<button class="ck ${S[i]>>j&1?"on":""} ${f.x?"x":""}" style="grid-column:span ${w}" data-i="${i}" data-j="${j}">${f.x?"":T}${x[0]}</button>`}).join("")}
+const one=(f,i)=>`<div class="ln"><span>${f.n}</span><span class="sg">${f.o.map((x,j)=>`<button class="${S[i]==j?"on":""}" data-i="${i}" data-j="${j}">${x[1]?`<span class="sh" style="width:${x[1]}px;height:${x[2]}px"></span>`:""}${x[0]}</button>`).join("")}</span></div>`;
+const step=(f,i)=>`<div class="st"><span>${f.n}</span><div><button data-i="${i}" data-d="-1">−</button><b>${f.o[S[i]][0]}</b><button data-i="${i}" data-d="1">+</button></div></div>`;
+const bits=n=>{let c=0;for(;n;n&=n-1)c++;return c};
+function draw(){let h=`<div class="top"><b>${D.t}</b>${act("lk",["Reset","reset"])}</div>`;
+if(D.l.length)h+=`<div class="lks">${D.l.map(a=>act("lk",a)).join("")}</div>`;
+D.g.forEach(g=>{const v=g.i.filter(i=>see(D.f[i].s));if(!v.length)return;let a="",b="";
+v.forEach(i=>{const f=D.f[i];if(f.t=="one")b+=one(f,i);else a+=f.t=="many"?many(f,i):step(f,i)});
+h+=`<div>${g.n?`<div class="hd"><span>${g.n}</span><span>${g.r||""}</span></div>`:""}${b?`<div class="lns">${b}</div>`:""}${a?`<div class="gr">${a}</div>`:""}</div>`});
+const c=D.c==null||!see(D.f[D.c].s)?1:bits(S[D.c]);
+m.innerHTML=h+`<div class="ft">${act("no",["Cancel","cancel"])}${act("go",[D.go||(c>1?`Make ${c} videos`:"Make video"),"go"])}</div>`}
+function send(a){W.sendData(D.k+"|"+a+"|"+S.join(","))}
+m.addEventListener("click",e=>{const q=e.target.closest("button");if(!q)return;const d=q.dataset;
+if(d.a=="reset"){S=D.f.map(f=>f.v);return draw()}if(d.a)return send(d.a);if(W.isVersionAtLeast("6.1"))W.HapticFeedback.selectionChanged();
+const i=+d.i,f=D.f[i];if(d.d)S[i]=Math.max(0,Math.min(f.o.length-1,S[i]+ +d.d));
+else if(f.t=="many"){const n=f.x?1<<d.j:S[i]^1<<d.j;if(n||!f.m)S[i]=n}else S[i]=+d.j;draw()});
+draw();if(document.body.scrollHeight>W.viewportStableHeight)W.expand()})();
+</script></body></html>
