@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Menu</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+#m{display:grid;gap:14px;font-size:15px;line-height:18px;--on:rgba(51,144,236,.22);--off:rgba(128,140,155,.16);--dim:var(--tg-theme-hint-color,#8e9399);--ac:#3390ec}
+body{margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000);font-family:-apple-system,system-ui,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#m{max-width:480px;margin:0 auto}
+button{-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;margin:0;padding:0;border:0;min-height:0;min-width:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:18px;white-space:nowrap;border-radius:8px}
+.top,.hd{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font-size:15px;font-weight:600}
+.lks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.lk{color:var(--tg-theme-link-color,#2481cc);padding:2px 0}
+.hd{color:var(--dim);font-size:12px;line-height:14px;margin-bottom:6px}
+.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ck{display:flex;align-items:center;gap:7px;height:38px;padding:0 8px;background:var(--off);text-align:left}
+.ck.on{background:var(--on)}
+.ck.x{justify-content:center}.ck.x.on{background:var(--ac);color:#fff}
+.bx{flex:none;width:16px;height:16px;border-radius:4px;box-sizing:border-box;border:1.5px solid var(--dim);display:flex;align-items:center;justify-content:center}
+.bx svg{display:none}.on .bx{background:var(--ac);border-color:var(--ac)}.on .bx svg{display:block}
+.lns{display:grid;gap:6px}
+.ln{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center}
+.ln>span:first-child{color:var(--dim);font-size:13px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--off);border-radius:8px;padding:2px}
+.sg button{height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:5px}
+.sg .on{background:var(--ac);color:#fff}
+.sh{border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+.st{grid-column:span 3;display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 0 0 8px;border-radius:8px;background:var(--off);font-size:13px;white-space:nowrap}
+.st div{display:flex;align-items:center}.st b{font-weight:600;width:22px;text-align:center}
+.st button{width:30px;height:38px;font-size:19px;color:var(--tg-theme-link-color,#2481cc);text-align:center}
+.ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.no,.go{height:48px;border-radius:10px;text-align:center;font-size:15px;background:var(--off)}
+.go{grid-column:span 2;background:var(--ac);color:#fff;font-weight:600}
+.ac{height:38px;background:var(--off);text-align:center}.ac.red{color:#e5534b}.go.off{opacity:.45}
+.sg,.rw,.card,.st{box-sizing:border-box}.sg.w{width:100%}.card{background:var(--off);border-radius:8px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}.card b{font-weight:600}.card small{grid-column:span 2}
+.card small,.rw small{font-size:12px;line-height:16px;color:var(--dim);white-space:normal}.b0{color:#e5534b}.b1{color:#d99a1c}.b2{color:#2fa860}.b0,.b1,.b2{font-size:13px}
+.rw{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:var(--off);padding:8px 10px;text-align:left;min-height:38px}.rw.on{background:var(--on);box-shadow:inset 0 0 0 1.5px var(--ac)}.rw b{font-weight:600}.rw small{display:block}.rw i{font-style:normal;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.rw.sub{margin-left:14px;width:calc(100% - 14px)}.sum{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}.gap{display:grid;gap:6px}.no,.go,.ac{white-space:nowrap}</style></head><body><div id="m"></div>
+<script>
+(async()=>{const W=Telegram.WebApp,m=document.getElementById("m");W.ready();
+const q=new URLSearchParams(location.search),raw=Uint8Array.from(atob((q.get("s")||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+let D;try{D=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).text())}catch(e){m.textContent="This menu can't open here. Update Telegram and try again.";return}
+let P=D.p,MS=0;
+const T='<span class="bx"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.8l4.5-5.3"/></svg></span>';
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// fields of every page: S[page] = what is chosen now, F[page].v = what it was
+const F={},S={},ALL=D.vn?(1<<D.vn.length)-1:0;
+if(!D.mc){F.home=[{t:"one",o:[["On"],["Off"]],v:D.on?0:1}];
+F.servers=[{t:"one",o:D.il.map(x=>[x]),v:D.iv}];
+F.create=[{t:"one",n:"For",o:[["Video bot"],["Photo bot"]],v:D.cs[0]},{t:"many",o:[["H3"],["New"],["Old"]],v:D.cs[1],c:3,s:[[0,1]]},
+{t:"many",o:D.vn.map(x=>[x]),v:D.cs[2],c:2,s:[[0,1],[1,1]]},{t:"many",o:[["Prompt helper"]],v:D.cs[3],c:2,s:[[0,1]]}];
+F.add=[{t:"many",o:["H3","New","Old"].map((x,i)=>[x,D.am>>i&1?null:[[0,0]]]),v:0,c:3},{t:"many",o:D.vn.map(x=>[x]),v:ALL,c:2,s:[[0,1]]}];
+F.video=D.vd.f;F.helper=D.hf}else F.machines=[{t:"one",n:"GPUs",o:D.mc.n.map(x=>[x]),v:0},{t:"one",n:"Sort",o:[["Cheapest"],["Fastest"]],v:0}];
+for(const p in F)S[p]=F[p].map(f=>f.v);
+const see=c=>!c||c.every(([i,k])=>(F[P][i].t=="many"?S[P][i]&k:k>>S[P][i]&1));
+const bits=n=>{let c=0;for(;n;n&=n-1)c++;return c};
+const dirty=()=>F[P]&&S[P].some((x,i)=>x!=F[P][i].v);
+function many(f,i){const o=f.o.map((x,j)=>[x,j]).filter(([x])=>see(x[1])),n=o.length,r=f.c==3?n%3:0;
+return '<div class="gr">'+o.map(([x,j],p)=>{const w=f.c==2?(n%2&&p==n-1?6:3):r==2&&p>=n-2?3:r==1&&n>3&&p>=n-4?3:n<3?6/n:2;return `<button class="ck ${S[P][i]>>j&1?"on":""} ${f.x?"x":""}" style="grid-column:span ${w}" data-i="${i}" data-j="${j}">${f.x?"":T}${x[0]}</button>`}).join("")+"</div>"}
+const segs=(f,i)=>f.o.map((x,j)=>`<button class="${S[P][i]==j?"on":""}" data-i="${i}" data-j="${j}">${x[0]}</button>`).join("");
+const one=(f,i)=>f.n?`<div class="ln"><span>${f.n}</span><span class="sg">${segs(f,i)}</span></div>`:`<div class="sg w">${segs(f,i)}</div>`;
+const step=(f,i)=>`<div class="st"><span>${f.n}</span><div><button data-i="${i}" data-d="-1">−</button><b>${f.o[S[P][i]][0]}</b><button data-i="${i}" data-d="1">+</button></div></div>`;
+const fld=ix=>{let a="",b="",c="";ix.filter(i=>see(F[P][i].s)).forEach(i=>{const f=F[P][i];f.t=="one"?a+=one(f,i):f.t=="step"?c+=step(f,i):b+=many(f,i)});return (a?`<div class="lns">${a}</div>`:"")+b+(c?`<div class="gr" style="margin-top:6px">${c}</div>`:"")};
+const sec=(h,r,x)=>x?`<div>${h?`<div class="hd"><span>${h}</span><span>${r||""}</span></div>`:""}${x}</div>`:"";
+const A=(l,a,c,ask,sp)=>`<button class="ac ${c||""}" style="grid-column:span ${sp||2}" data-a="${esc(a)}"${ask?` data-q="${esc(ask)}"`:""}>${l}</button>`;
+const gr=xs=>xs.length?`<div class="gr" style="margin-top:6px">${xs.map(x=>A(x[0],x[1],x[2],x[3],x[4]||6/Math.min(3,xs.length))).join("")}</div>`:"";
+const card=(t,b,c,ls)=>`<div class="card"><b>${esc(t)}</b><span class="b${c}">${esc(b)}</span>${ls.map(l=>`<small>${esc(l)}</small>`).join("")}</div>`;
+const nav=(l,v,p)=>`<button class="rw" data-p="${p}"><span>${l}</span><i>${esc(v)} ›</i></button>`;
+const dl=ms=>{let u=0;D.vm.forEach((x,i)=>{if(ms>>i&1)u|=x});let b=D.z[0];D.fs.forEach((x,i)=>{if(u>>i&1)b+=x});return Math.ceil(b/1e9)};
+function size(ms,vs,hp){const Z=D.z,h=ms&1,w=ms&6;const mo=(ms&2?Z[3]:0)+(ms&4?Z[4]:0),d=h?dl(vs):0;const g=Z[1]+(w?Z[2]:0)+mo+(h?d+Z[6]:0);
+return [Math.ceil(Math.max(g*1.1,g+(h?Z[5]:0))/10)*10,(hp?Z[7]:0)+(w?Z[2]:0)+mo+d]}
+const need=(ms,vs)=>{const Z=D.z;let g=(ms&1?dl(vs)+Z[6]+Z[5]:0)+(ms&2?Z[3]:0)+(ms&4?Z[4]:0);if(ms&6&&!D.wp)g+=Z[2]+10;return Math.trunc(g*1.05)};
+window.__size=size;window.__need=need;
+const why=(ms,vs)=>!ms?"Pick at least one model":ms&1&&!vs?"Pick at least one H3 version":"";
+const PG={
+home(){return{t:"Ashi Admin",r:["Refresh","open|home"],h:sec("Now",D.at,nav("Servers",D.sv.length?D.sv.map(x=>x.s).join(", "):"None","servers")+'<div style="height:6px"></div>'+nav("Queue",D.nq?D.nq+(D.nq==1?" video":" videos"):"Empty","queue"))
++sec("Settings","",`<div class="gap">${nav("Video defaults",D.vs,"video")}${nav("Prompt helper",D.hn,"helper")}${nav("Users",D.nu,"users")}</div>`)+sec("Bots for everyone","You can always use them",fld([0])),
+f:[["Close","close"],dirty()?["Save","bots"]:["Create server","p:create"]]}},
+servers(){return{t:"Servers",r:["Refresh","open|servers"],h:sec(D.sv.length?"Running now":"",D.sv.length?D.rt+" per hour":"",D.sv.length?`<div style="display:grid;gap:12px">${D.sv.map(x=>`<div>${card(x.g,x.s,x.c,x.l)}${gr([...(x.v?[["Add models","p:add"]]:[]),...(x.h?[["Add helper","helper","","Install the prompt helper on this server? It downloads about 21 GB."]]:[]),...(x.r==1?[["Pause","pause|"+x.i,"","Pause this server?"]]:x.r==2?[["Resume","resume|"+x.i]]:[]),["Delete","del|"+x.i,"red","Delete this server? This can't be undone."]].map((b,i,l)=>[...b,...Array(4-b.length).fill(""),l.length==4?3:6/l.length]))}</div>`).join("")}</div>`:card("No server running","",1,["Create one to make videos or pictures."]))
++sec("Delete by itself when idle",D.im,fld([0]))+sec("Credit",D.cr?"$"+D.cr+" left":"",gr([["Add €10","u:11"],["Add €25","u:27"]])),
+f:[["Back","p:home"],dirty()?["Save","idle"]:["Create server","p:create"]]}},
+create(){const[w,ms,vs,h]=S.create,v=w==0,z=v?size(ms,vs,h):[80,33],e=v?why(ms,vs):"";return{t:"Create server",r:["Reset","reset"],
+h:fld([0])+(v?sec("Video models","",fld([1]))+(ms&1?sec("H3 versions",`${bits(vs)} of ${D.vn.length} · <button class="lk" style="font-size:12px;line-height:14px;padding:0" data-all="2">${vs==ALL?"None":"All"}</button>`,fld([2])):"")+sec("Extras","",fld([3])):"")+`<div class="sum">${e?`<span>${e}</span>`:`<span>Disk ${z[0]} GB</span><span>Downloads ${z[1]} GB</span>`}</div>`,
+f:[["Back","p:servers"],["Next: machine","next",e]]}},
+add(){const[ms,vs]=S.add,e=why(ms,vs);return{t:"Add models",r:["Reset","reset"],h:D.am?sec("Video models","On it now: "+(D.on2||"none"),fld([0]))+(ms&1?sec("H3 versions",`${bits(vs)} of ${D.vn.length} · <button class="lk" style="font-size:12px;line-height:14px;padding:0" data-all="1">${vs==ALL?"None":"All"}</button>`,fld([1])):"")+`<div class="sum"><span>${e||`Needs about ${need(ms,vs)} GB free disk`}</span></div>`:card("Nothing to add","",2,["Every video model is already on this server."]),
+f:[["Back","p:servers"],["Install","add",D.am?e:"Nothing to add"]]}},
+queue(){return{t:"Queue",r:["Refresh","open|queue"],h:D.q.length?`<div style="display:grid;gap:12px">${D.q.map((x,i)=>`<div>${card("Video "+(i+1)+(x[2]?" · "+x[2]:""),x[0]?"Rendering":"Waiting",x[0]?2:1,[x[1]])}${gr([["Show prompt","qp|"+i],[x[0]?"Stop":"Cancel","qc|"+i,"red",x[0]?"Stop this video?":"Cancel this video?"]])}</div>`).join("")}</div>`+(D.nq>D.q.length?`<div class="sum"><span>and ${D.nq-D.q.length} more</span></div>`:""):card("Queue is empty","",2,["No videos rendering or waiting."]),
+f:D.nq?[["Back","p:home"],["Cancel all "+D.nq,"qall","","Cancel every video, also the one rendering?"]]:[["Back","p:home"]]}},
+users(){return{t:"Users",r:["Refresh","open|users"],h:sec("Everyone",D.nu+" users",gr([["Show full list","ulist"],["Message all","msgall"]]))+sec("Who may use the bots","",D.us.length?`<div class="gap">${D.us.map((x,i)=>`<div class="rw"><span><b>${esc(x[0])}</b></span>${`<button class="lk" ${x[1]?"":'style="color:#e5534b"'} data-a="${x[1]?"unb":"blk"}|${i}">${x[1]?"Unblock":"Block"}</button>`}</div>`).join("")}</div>`:card("Only you","",2,["Nobody else has used the bots."])),
+f:[["Back","p:home"]]}},
+video(){const g=D.vd.g.map(g=>{const x=g.i.filter(i=>see(F.video[i].s));return x.length?sec(g.n,g.r,fld(x)):""}).join("");return{t:"Video defaults",r:["Reset","reset"],h:(D.vd.b?`<div class="lks"><button class="lk" data-a="vbest">Best setup</button></div>`:"")+g,f:[["Back","p:home"],["Save","vsave"]]}},
+helper(){return{t:"Prompt helper",r:["Defaults","hdef"],h:sec("Creativity","Low = close to your words",fld([0,1,2,3]))+sec("Behaviour","",fld([4,5,6]))+`<div class="sum"><span>${esc(D.hn)}</span></div>`,f:[["Back","p:home"],["Save","hsave"]]}},
+machines(){const M=D.mc,n=M.n[S.machines[0]],fast=S.machines[1];let L=M.o.map((x,i)=>[x,i]).filter(([x])=>x[0]==n);L.sort((a,b)=>fast?(b[0][3]-a[0][3])||(a[0][4][0][1]-b[0][4][0][1]):a[0][4][0][1]-b[0][4][0][1]);
+if(!L.some(([,i])=>i==(MS>>8)))MS=(L[0]?L[0][1]:0)<<8;const c=MS>>8,h=MS&255,hs=(M.o[c]||[])[4]||[],line=y=>`${esc(y[0])} · ${y[2]} Gbps`;
+return{t:"Pick a machine",r:["Refresh","mref"],h:`<div class="sum"><span>${esc(M.s)}</span></div>`+fld([0,1])+sec("GPU and place","Per hour",`<div class="gap">${L.map(([x,i])=>{const on=i==c,y=x[4][on?h:0];return `<button class="rw ${on?"on":""}" data-m="${i<<8}"><span><b>${esc(x[1])}</b><small>${line(y)}${x[2]?" · "+x[2]:""}</small></span><b>$${y[1].toFixed(2)}</b></button>`+(on&&x[4].length>1?x[4].map((y,k)=>k==h?"":`<button class="rw sub" data-m="${i<<8|k}"><span><small>${line(y)}</small></span><span>$${y[1].toFixed(2)}</span></button>`).join(""):"")}).join("")}</div>`),
+f:[["Back","open|create"],[`Rent for $${hs[h]?hs[h][1].toFixed(2):"?"}/h`,"rent"]]}}};
+function draw(top){const p=PG[P]();m.innerHTML=`<div class="top"><b>${p.t}</b>${p.r?`<button class="lk" data-a="${p.r[1]}">${p.r[0]}</button>`:""}</div>${p.h}<div class="ft">${p.f.map((b,i)=>`<button class="${i?"go":"no"} ${b[2]?"off":""}" ${p.f.length==1?'style="grid-column:span 3"':""} data-a="${b[1]}"${b[3]?` data-q="${esc(b[3])}"`:""}${b[2]?' data-x="1"':""}>${b[0]}</button>`).join("")}</div>`;
+if(top)scrollTo(0,0);if(document.body.scrollHeight>W.viewportStableHeight)W.expand()}
+const go=p=>{P=p;draw(1)};
+function send(a){W.sendData(D.k+"|"+a+"|"+(a=="rent"?MS:(S[P]||[]).join(",")))}
+function run(a){if(a=="close")return W.close();if(a=="reset"){S[P]=F[P].map(f=>f.v);return draw()}if(a=="hdef"){S.helper=F.helper.map(f=>f.d);return draw()}
+if(a.startsWith("p:"))return go(a.slice(2));if(a.startsWith("u:"))return W.openLink("https://cloud.vast.ai/billing/?amount="+a.slice(2));send(a.replace("|",":"))}
+m.addEventListener("click",e=>{const q=e.target.closest("button");if(!q)return;const d=q.dataset;
+if(W.isVersionAtLeast("6.1"))W.HapticFeedback.selectionChanged();
+if(d.x)return;if(d.p)return go(d.p);if(d.m){MS=+d.m;return draw()}
+if(d.all){const i=+d.all;S[P][i]=S[P][i]==ALL?0:ALL;return draw()}
+if(d.a){if(!d.q)return run(d.a);if(W.isVersionAtLeast("6.2"))return W.showConfirm(d.q,ok=>ok&&run(d.a));return confirm(d.q)&&run(d.a)}
+if(d.i==null)return;const i=+d.i,f=F[P][i];if(d.d)S[P][i]=Math.max(0,Math.min(f.o.length-1,S[P][i]+ +d.d));
+else if(f.t=="many"){const n=f.x?1<<d.j:S[P][i]^1<<d.j;if(n||!f.m)S[P][i]=n}else S[P][i]=+d.j;draw()});
+draw()})();
+</script></body></html>
